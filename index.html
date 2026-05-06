@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrewCraft Admin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #FFF3E0;
+      font-family: sans-serif;
+    }
+
+    .admin-wrapper {
+      display: flex;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 260px;
+      min-width: 260px;
+      background: #3E2723;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar-header {
+      padding: 1.8rem 1.5rem;
+      border-bottom: 1px solid #5D4037;
+    }
+    .sidebar-header h2 {
+      color: #FFB300;
+      font-size: 1.5rem;
+    }
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      padding: 1rem 0;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1.5rem;
+      color: #D7CCC8;
+      text-decoration: none;
+      border-left: 3px solid transparent;
+      font-size: 0.9rem;
+    }
+    .nav-item:hover, .nav-item.active {
+      background: #5D4037;
+      border-left-color: #FFB300;
+      color: #FFB300;
+    }
+
+    /* MAIN */
+    .main-content {
+      flex: 1;
+      padding: 2rem 2rem 2rem 0;
+      background: #FFF3E0;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      padding-left: 1.5rem;
+      border-bottom: 1px solid #EFEBE9;
+    }
+    .page-title { font-size: 1.8rem; color: #3E2723; }
+    .admin-badge {
+      background: #FFB300;
+      color: #3E2723;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    /* Stats LEFT + Table RIGHT */
+    .content-body {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+
+    /* ✅ Stats column — background matches sidebar so no white gap */
+    .stats-column {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      min-width: 210px;
+      background: #3E2723; /* chocolate color fills the gap */
+      border-radius: 0 16px 16px 0;
+      overflow: hidden;
+      padding: 0.6rem 0;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 1.2rem 1.3rem;
+      /* Only round right corners */
+      border-radius: 0 16px 16px 0;
+      border: 1px solid #EFEBE9;
+      border-left: none;
+      margin: 0.4rem 0;
+      margin-right: 0;
+    }
+
+    .stat-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #8D6E63;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .stat-value {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #3E2723;
+    }
+
+    /* TABLE */
+    .table-wrapper {
+      flex: 1;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #EFEBE9;
+    }
+    .orders-table { width: 100%; border-collapse: collapse; }
+    .orders-table th {
+      padding: 1rem 1.2rem;
+      text-align: left;
+      background: #F5E6D3;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #5D4037;
+    }
+    .orders-table td {
+      padding: 0.9rem 1.2rem;
+      border-bottom: 1px solid #EFEBE9;
+      font-size: 0.9rem;
+      color: #4E342E;
+    }
+    .orders-table tr:last-child td { border-bottom: none; }
+    .orders-table tr:hover td { background: #FFF8F2; }
+
+    .status {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .status.delivered   { background: #E8F5E9; color: #2E7D32; }
+    .status.fulfilled   { background: #E3F2FD; color: #1565C0; }
+    .status.first-order { background: #FFF8E1; color: #F57F17; }
+  </style>
+</head>
+<body>
+<div class="admin-wrapper">
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <img src="https://assets.cdn.filesafe.space/VInb0zHYRQYM0rvqW8YT/media/69f9c5257167fd9a3574374e.png" alt="BrewCraft Co." style="width:100%;max-width:200px;display:block;">
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <a href="#" class="nav-item"><i class="fas fa-shopping-cart"></i> Orders</a>
+      <a href="#" class="nav-item"><i class="fas fa-users"></i> Customers</a>
+      <a href="#" class="nav-item"><i class="fas fa-box"></i> Products</a>
+      <a href="#" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <div class="top-bar">
+      <h1 class="page-title"><i class="fas fa-chart-line" style="color:#FFB300"></i> Dashboard</h1>
+      <div class="admin-badge"><i class="fas fa-user-shield"></i> Admin: Sufyan</div>
+    </div>
+
+    <div class="content-body">
+
+      <!-- ✅ Stats column with chocolate background to fill gap -->
+      <div class="stats-column">
+        <div class="stat-card">
+          <div class="stat-title"><i class="fas fa-shopping-cart"></i> Total Orders</div>
+          <div class="stat-value">156</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title"><i class="fas fa-dollar-sign"></i> Total Revenue</div>
+          <div class="stat-value">$12,450</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title"><i class="fas fa-user-plus"></i> New Customers</div>
+          <div class="stat-value">42</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title"><i class="fas fa-receipt"></i> Avg. Order Value</div>
+          <div class="stat-value">$79</div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrapper">
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Product</th>
+              <th>Total</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#1001</td><td>Ali</td><td>Coffee Beans</td><td>$45</td>
+              <td><span class="status delivered">Delivered</span></td>
+            </tr>
+            <tr>
+              <td>#1002</td><td>Sara</td><td>Equipment</td><td>$120</td>
+              <td><span class="status fulfilled">Fulfilled</span></td>
+            </tr>
+            <tr>
+              <td>#1003</td><td>John</td><td>Subscription</td><td>$30</td>
+              <td><span class="status first-order">First Order</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+</div>
+</body>
+</html>
